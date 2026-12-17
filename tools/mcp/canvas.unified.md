@@ -1,7 +1,7 @@
 ---
 type: mcp-tool
 name: Canvas
-version: 2026.12.17
+version: 2026.12.17.2
 domain: canvas
 tags: [mcp, canvas, tavle, board, notes, nodes, edges]
 description: The boards (tavler) on the Notes page — list, read, create and draw boxes and lines in one call.
@@ -65,6 +65,9 @@ Everything is checked before anything is written.
 ```
 
 - `kind`: card (default), text, sticky, rectangle, circle, frame (`text` is its label; boxes inside it belong to it), link (`text` is the URL)
+- `kind: "block"` places a block as the board's own: `"app": 174` (an app id from `list_blocks` or `create_app`) or `"template": "whiteboard"`
+  (served-whiteboard, served-data-table, served-graph, served-org-chart, served-roster, served-habit-tracker, served-instagram). The answer
+  gives its `block_id` for `update_block_instance`. When one can't be placed, nothing is drawn.
 - `color`: red, orange, yellow, green, cyan, purple, 1-6 or #rrggbb
 - Without x and y a box goes in a row (four to a row) below what is on the board; without a size it gets its kind's
 
