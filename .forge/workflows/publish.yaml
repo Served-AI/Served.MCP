@@ -5,7 +5,7 @@
 # The run, its steps and their live logs show on app.served.dk → DevOps → Pipelines
 # (repo served/Served-MCP).
 #
-#   dotnet tool install -g Served.MCP --add-source https://git.unifiedhq.ai/nuget/served/v3/index.json
+#   dotnet tool install -g Served.MCP --source https://git.unifiedhq.ai/nuget/served/v3/index.json
 #
 # Version: CalVer <year>.<month>.<commits on main>, month from the commit date (UTC).
 # The same commit always gets the same version; a re-run of a published commit skips the push.
@@ -140,4 +140,4 @@ jobs:
           SIZE=$(curl -sf -m 60 -o /tmp/mcp.nupkg -w '%{size_download}' "$FEED/flatcontainer/served.mcp/$VERSION/served.mcp.$VERSION.nupkg")
           rm -f /tmp/mcp.nupkg
           echo "✓ Served.MCP $VERSION on $FEED ($SIZE bytes)"
-          echo "  dotnet tool install -g Served.MCP --version $VERSION --add-source https://git.unifiedhq.ai/nuget/served/v3/index.json"
+          echo "  dotnet tool install -g Served.MCP --version $VERSION --source https://git.unifiedhq.ai/nuget/served/v3/index.json"

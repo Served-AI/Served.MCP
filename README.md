@@ -32,8 +32,10 @@ MCP (Model Context Protocol) Server for AI assistants to interact with the Serve
 ### 1. Install and configure Claude Desktop
 
 ```bash
-dotnet tool install -g Served.MCP --add-source https://git.unifiedhq.ai/nuget/served/v3/index.json
+dotnet tool install -g Served.MCP --source https://git.unifiedhq.ai/nuget/served/v3/index.json
 ```
+
+Use `--source`, not `--add-source`: the tool comes from Served's own feed, and from nowhere else.
 
 Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_desktop_config.json`):
 
@@ -53,7 +55,7 @@ Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_
 
 ### 2. Get Your API Token
 
-1. Go to [unifiedhq.ai/app/settings/api-keys](https://unifiedhq.ai/app/settings/api-keys)
+1. Sign in at [app.served.dk](https://app.served.dk) and open Settings → Developer
 2. Create a new API key with desired scopes
 3. Copy the token to your config
 
@@ -75,8 +77,8 @@ Needs the .NET 10 runtime. Every push to `main` publishes a new version to the F
 (`.forge/workflows/publish.yaml`).
 
 ```bash
-dotnet tool install -g Served.MCP --add-source https://git.unifiedhq.ai/nuget/served/v3/index.json
-dotnet tool update  -g Served.MCP --add-source https://git.unifiedhq.ai/nuget/served/v3/index.json
+dotnet tool install -g Served.MCP --source https://git.unifiedhq.ai/nuget/served/v3/index.json
+dotnet tool update  -g Served.MCP --source https://git.unifiedhq.ai/nuget/served/v3/index.json
 served-mcp            # stdio MCP server
 ```
 
