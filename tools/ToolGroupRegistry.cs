@@ -439,11 +439,11 @@ public class ToolGroupRegistry
         Add(new McpToolGroup
         {
             Name = "media",
-            Description = "Download, analyze audio/video, lyrics pipeline",
+            Description = "Analyze audio/video, lyrics pipeline",
             Notes = "Activate for music, video, or media work",
             Tools = new()
             {
-                "media_download", "media_get_metadata", "media_analyze_audio", "media_analyze_video", "media_analyze_full",
+                "media_get_metadata", "media_analyze_audio", "media_analyze_video", "media_analyze_full",
                 "lyrics_fetch", "lyrics_analyze", "lyrics_generate",
                 "suno_generate", "suno_generate_lyrics", "suno_status", "suno_download", "suno_extend", "suno_credits"
             }

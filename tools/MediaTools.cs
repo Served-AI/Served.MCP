@@ -6,7 +6,7 @@ namespace Served.MCP.Tools;
 
 /// <summary>
 /// BRICK: Roof - MCP tools for media analytics
-/// Provides AI assistants with media download, analysis, and lyrics capabilities
+/// Provides AI assistants with media analysis and lyrics capabilities
 /// </summary>
 public static class MediaTools
 {
@@ -15,67 +15,6 @@ public static class MediaTools
     /// </summary>
     public static void Register(McpServer server, ServedClient client)
     {
-        // ─────────────────────────────────────────────────────────────
-        // Tool 1: media_download
-        // ─────────────────────────────────────────────────────────────
-        server.RegisterTool("media_download",
-            "Download video/audio from YouTube or other supported sites. Use presets: teaching (360p), deep-analysis (4K), music-video (1080p+FLAC), podcast (audio only), quick-preview (480p).",
-            async (args) =>
-            {
-                var url = args["url"]?.Value<string>() ?? throw new ArgumentException("url required");
-                var preset = args["preset"]?.Value<string>() ?? "quick-preview";
-                var analyze = args["analyze"]?.Value<bool>() ?? false;
-                var extractLyrics = args["extract_lyrics"]?.Value<bool>() ?? false;
-
-                var payload = new JObject
-                {
-                    ["url"] = url,
-                    ["preset"] = preset,
-                    ["analyze"] = analyze,
-                    ["extractLyrics"] = extractLyrics
-                };
-
-                var response = await server.Http.PostAsync("/api/media/download",
-                    new StringContent(payload.ToString(), System.Text.Encoding.UTF8, "application/json"));
-
-                if (!response.IsSuccessStatusCode)
-                {
-                    var error = await response.Content.ReadAsStringAsync();
-                    return $"@mediaDownload {{ success: false, error: \"{error}\" }}";
-                }
-
-                var result = JObject.Parse(await response.Content.ReadAsStringAsync());
-
-                var sb = new StringBuilder();
-                sb.AppendLine("@mediaDownload {");
-                sb.AppendLine($"  success: {result["success"]?.ToString().ToLower() ?? "false"}");
-                if (result["filePath"] != null)
-                    sb.AppendLine($"  filePath: \"{result["filePath"]}\"");
-                if (result["audioPath"] != null)
-                    sb.AppendLine($"  audioPath: \"{result["audioPath"]}\"");
-                if (result["title"] != null)
-                    sb.AppendLine($"  title: \"{result["title"]}\"");
-                if (result["durationSeconds"] != null)
-                    sb.AppendLine($"  durationSeconds: {result["durationSeconds"]}");
-                if (result["error"] != null)
-                    sb.AppendLine($"  error: \"{result["error"]}\"");
-                sb.AppendLine("}");
-
-                return sb.ToString();
-            },
-            new JObject
-            {
-                ["type"] = "object",
-                ["properties"] = new JObject
-                {
-                    ["url"] = new JObject { ["type"] = "string", ["description"] = "URL to download from (YouTube, etc.)" },
-                    ["preset"] = new JObject { ["type"] = "string", ["description"] = "Quality preset: teaching, deep-analysis, music-video, podcast, quick-preview", ["default"] = "quick-preview" },
-                    ["analyze"] = new JObject { ["type"] = "boolean", ["description"] = "Analyze after download", ["default"] = false },
-                    ["extract_lyrics"] = new JObject { ["type"] = "boolean", ["description"] = "Extract lyrics after download", ["default"] = false }
-                },
-                ["required"] = new JArray { "url" }
-            });
-
         // ─────────────────────────────────────────────────────────────
         // Tool 2: media_analyze_audio
         // ─────────────────────────────────────────────────────────────
