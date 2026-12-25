@@ -848,6 +848,9 @@
         "request": {
           "type": "object",
           "properties": {
+            "content": {
+              "type": "string"
+            },
             "currentTask": {
               "type": "string"
             },
@@ -3622,6 +3625,30 @@
                 "type": "integer"
               }
             },
+            "isAllDay": {
+              "type": "boolean"
+            },
+            "location": {
+              "type": "string"
+            },
+            "reminderMinutes": {
+              "type": "integer"
+            },
+            "meetingProvider": {
+              "type": "string"
+            },
+            "meetingUrl": {
+              "type": "string"
+            },
+            "recurrenceRule": {
+              "type": "string"
+            },
+            "serviceId": {
+              "type": "integer"
+            },
+            "calendarId": {
+              "type": "integer"
+            },
             "tenantId": {
               "type": "integer"
             }
@@ -3854,6 +3881,18 @@
             },
             "notes": {
               "type": "string"
+            },
+            "address": {
+              "type": "string"
+            },
+            "postalCode": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "countryId": {
+              "type": "integer"
             },
             "locationId": {
               "type": "integer"
@@ -4212,6 +4251,18 @@
                   },
                   "notes": {
                     "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "postalCode": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "countryId": {
+                    "type": "integer"
                   },
                   "locationId": {
                     "type": "integer"
@@ -5367,6 +5418,15 @@
         "id": {
           "type": "integer",
           "description": "The unique identifier"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "One",
+            "Following",
+            "All"
+          ],
+          "description": "The scope"
         }
       },
       "required": [
@@ -9919,6 +9979,30 @@
                 "type": "integer"
               }
             },
+            "isAllDay": {
+              "type": "boolean"
+            },
+            "location": {
+              "type": "string"
+            },
+            "reminderMinutes": {
+              "type": "integer"
+            },
+            "meetingProvider": {
+              "type": "string"
+            },
+            "meetingUrl": {
+              "type": "string"
+            },
+            "recurrenceRule": {
+              "type": "string"
+            },
+            "serviceId": {
+              "type": "integer"
+            },
+            "calendarId": {
+              "type": "integer"
+            },
             "rowVersion": {
               "type": "array",
               "items": {
@@ -9927,6 +10011,15 @@
             }
           },
           "description": "The request data"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "One",
+            "Following",
+            "All"
+          ],
+          "description": "The scope"
         }
       },
       "required": [
@@ -10083,6 +10176,18 @@
             },
             "notes": {
               "type": "string"
+            },
+            "address": {
+              "type": "string"
+            },
+            "postalCode": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "countryId": {
+              "type": "integer"
             }
           },
           "description": "The request data"

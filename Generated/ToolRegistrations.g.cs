@@ -722,7 +722,7 @@ public static class GeneratedToolRegistrations
                     Arg<global::Served.SDK.Models.Agents.UpdateWorkingMemoryRequest>(args, "request", default, true));
                 return (object)result ?? "null";
             },
-            JObject.Parse(@"{""type"":""object"",""properties"":{""agentId"":{""type"":""integer"",""description"":""The agent ID""},""request"":{""type"":""object"",""properties"":{""currentTask"":{""type"":""string""},""status"":{""type"":""string""},""nextSteps"":{""type"":""array"",""items"":{""type"":""string""}},""context"":{""type"":""string""}},""description"":""The request data""}},""required"":[""agentId"",""request""]}"));
+            JObject.Parse(@"{""type"":""object"",""properties"":{""agentId"":{""type"":""integer"",""description"":""The agent ID""},""request"":{""type"":""object"",""properties"":{""content"":{""type"":""string""},""currentTask"":{""type"":""string""},""status"":{""type"":""string""},""nextSteps"":{""type"":""array"",""items"":{""type"":""string""}},""context"":{""type"":""string""}},""description"":""The request data""}},""required"":[""agentId"",""request""]}"));
 
         server.RegisterTool("CreateAgent",
             "Create a new agent.",
@@ -810,17 +810,18 @@ public static class GeneratedToolRegistrations
                     Arg<global::Served.SDK.Models.Agreements.CreateAgreementRequest>(args, "request", default, true));
                 return (object)result ?? "null";
             },
-            JObject.Parse(@"{""type"":""object"",""properties"":{""request"":{""type"":""object"",""properties"":{""title"":{""type"":""string""},""startDate"":{""type"":""string"",""format"":""date-time""},""endDate"":{""type"":""string"",""format"":""date-time""},""customerId"":{""type"":""integer""},""task"":{""type"":""string""},""users"":{""type"":""array"",""items"":{""type"":""integer""}},""tenantId"":{""type"":""integer""}},""description"":""The request data""}},""required"":[""request""]}"));
+            JObject.Parse(@"{""type"":""object"",""properties"":{""request"":{""type"":""object"",""properties"":{""title"":{""type"":""string""},""startDate"":{""type"":""string"",""format"":""date-time""},""endDate"":{""type"":""string"",""format"":""date-time""},""customerId"":{""type"":""integer""},""task"":{""type"":""string""},""users"":{""type"":""array"",""items"":{""type"":""integer""}},""isAllDay"":{""type"":""boolean""},""location"":{""type"":""string""},""reminderMinutes"":{""type"":""integer""},""meetingProvider"":{""type"":""string""},""meetingUrl"":{""type"":""string""},""recurrenceRule"":{""type"":""string""},""serviceId"":{""type"":""integer""},""calendarId"":{""type"":""integer""},""tenantId"":{""type"":""integer""}},""description"":""The request data""}},""required"":[""request""]}"));
 
         server.RegisterTool("DeleteAgreement",
             "Delete a agreement. This action cannot be undone.",
             async (args) =>
             {
                 await servedClient.Agreements.DeleteAsync(
-                    Arg<int>(args, "id", default, true));
+                    Arg<int>(args, "id", default, true),
+                    Arg<global::Served.SDK.Models.Agreements.SeriesScope>(args, "scope", (global::Served.SDK.Models.Agreements.SeriesScope)0, false));
                 return new { success = true, message = "DeleteAgreement completed successfully" };
             },
-            JObject.Parse(@"{""type"":""object"",""properties"":{""id"":{""type"":""integer"",""description"":""The unique identifier""}},""required"":[""id""]}"));
+            JObject.Parse(@"{""type"":""object"",""properties"":{""id"":{""type"":""integer"",""description"":""The unique identifier""},""scope"":{""type"":""string"",""enum"":[""One"",""Following"",""All""],""description"":""The scope""}},""required"":[""id""]}"));
 
         server.RegisterTool("GetAgreementDetails",
             "Get detailed information about a specific agreement.",
@@ -848,10 +849,11 @@ public static class GeneratedToolRegistrations
             {
                 var result = await servedClient.Agreements.UpdateAsync(
                     Arg<int>(args, "id", default, true),
-                    Arg<global::Served.SDK.Models.Agreements.UpdateAgreementRequest>(args, "request", default, true));
+                    Arg<global::Served.SDK.Models.Agreements.UpdateAgreementRequest>(args, "request", default, true),
+                    Arg<global::Served.SDK.Models.Agreements.SeriesScope>(args, "scope", (global::Served.SDK.Models.Agreements.SeriesScope)0, false));
                 return (object)result ?? "null";
             },
-            JObject.Parse(@"{""type"":""object"",""properties"":{""id"":{""type"":""integer"",""description"":""The unique identifier""},""request"":{""type"":""object"",""properties"":{""title"":{""type"":""string""},""startDate"":{""type"":""string"",""format"":""date-time""},""endDate"":{""type"":""string"",""format"":""date-time""},""customerId"":{""type"":""integer""},""task"":{""type"":""string""},""users"":{""type"":""array"",""items"":{""type"":""integer""}},""rowVersion"":{""type"":""array"",""items"":{""type"":""integer""}}},""description"":""The request data""}},""required"":[""id"",""request""]}"));
+            JObject.Parse(@"{""type"":""object"",""properties"":{""id"":{""type"":""integer"",""description"":""The unique identifier""},""request"":{""type"":""object"",""properties"":{""title"":{""type"":""string""},""startDate"":{""type"":""string"",""format"":""date-time""},""endDate"":{""type"":""string"",""format"":""date-time""},""customerId"":{""type"":""integer""},""task"":{""type"":""string""},""users"":{""type"":""array"",""items"":{""type"":""integer""}},""isAllDay"":{""type"":""boolean""},""location"":{""type"":""string""},""reminderMinutes"":{""type"":""integer""},""meetingProvider"":{""type"":""string""},""meetingUrl"":{""type"":""string""},""recurrenceRule"":{""type"":""string""},""serviceId"":{""type"":""integer""},""calendarId"":{""type"":""integer""},""rowVersion"":{""type"":""array"",""items"":{""type"":""integer""}}},""description"":""The request data""},""scope"":{""type"":""string"",""enum"":[""One"",""Following"",""All""],""description"":""The scope""}},""required"":[""id"",""request""]}"));
 
         // ----------------------------------------------------------------------
         // AiAccounts Tools (Auto-Generated)
@@ -2034,7 +2036,7 @@ public static class GeneratedToolRegistrations
                     Arg<global::Served.SDK.Models.Customers.CreateCustomerRequest>(args, "request", default, true));
                 return (object)result ?? "null";
             },
-            JObject.Parse(@"{""type"":""object"",""properties"":{""request"":{""type"":""object"",""properties"":{""name"":{""type"":""string""},""customerType"":{""type"":""string"",""enum"":[""Individual"",""Company""]},""firstName"":{""type"":""string""},""lastName"":{""type"":""string""},""email"":{""type"":""string""},""phone"":{""type"":""string""},""vatNumber"":{""type"":""string""},""notes"":{""type"":""string""},""locationId"":{""type"":""integer""},""tenantId"":{""type"":""integer""}},""description"":""The request data""}},""required"":[""request""]}"));
+            JObject.Parse(@"{""type"":""object"",""properties"":{""request"":{""type"":""object"",""properties"":{""name"":{""type"":""string""},""customerType"":{""type"":""string"",""enum"":[""Individual"",""Company""]},""firstName"":{""type"":""string""},""lastName"":{""type"":""string""},""email"":{""type"":""string""},""phone"":{""type"":""string""},""vatNumber"":{""type"":""string""},""notes"":{""type"":""string""},""address"":{""type"":""string""},""postalCode"":{""type"":""string""},""city"":{""type"":""string""},""countryId"":{""type"":""integer""},""locationId"":{""type"":""integer""},""tenantId"":{""type"":""integer""}},""description"":""The request data""}},""required"":[""request""]}"));
 
         server.RegisterTool("CustomerCreateBulk",
             "Bulk create multiple customers at once.",
@@ -2044,7 +2046,7 @@ public static class GeneratedToolRegistrations
                     Arg<global::Served.SDK.Models.Customers.BulkCreateCustomersRequest>(args, "request", default, true));
                 return (object)result ?? "null";
             },
-            JObject.Parse(@"{""type"":""object"",""properties"":{""request"":{""type"":""object"",""properties"":{""customers"":{""type"":""array"",""items"":{""type"":""object"",""properties"":{""name"":{""type"":""string""},""customerType"":{""type"":""string"",""enum"":[""Individual"",""Company""]},""firstName"":{""type"":""string""},""lastName"":{""type"":""string""},""email"":{""type"":""string""},""phone"":{""type"":""string""},""vatNumber"":{""type"":""string""},""notes"":{""type"":""string""},""locationId"":{""type"":""integer""},""tenantId"":{""type"":""integer""}}}},""continueOnError"":{""type"":""boolean""}},""description"":""The request data""}},""required"":[""request""]}"));
+            JObject.Parse(@"{""type"":""object"",""properties"":{""request"":{""type"":""object"",""properties"":{""customers"":{""type"":""array"",""items"":{""type"":""object"",""properties"":{""name"":{""type"":""string""},""customerType"":{""type"":""string"",""enum"":[""Individual"",""Company""]},""firstName"":{""type"":""string""},""lastName"":{""type"":""string""},""email"":{""type"":""string""},""phone"":{""type"":""string""},""vatNumber"":{""type"":""string""},""notes"":{""type"":""string""},""address"":{""type"":""string""},""postalCode"":{""type"":""string""},""city"":{""type"":""string""},""countryId"":{""type"":""integer""},""locationId"":{""type"":""integer""},""tenantId"":{""type"":""integer""}}}},""continueOnError"":{""type"":""boolean""}},""description"":""The request data""}},""required"":[""request""]}"));
 
         server.RegisterTool("CustomerDeleteBulk",
             "Bulk delete multiple customers at once.",
@@ -2126,7 +2128,7 @@ public static class GeneratedToolRegistrations
                     Arg<global::Served.SDK.Models.Customers.UpdateCustomerRequest>(args, "request", default, true));
                 return (object)result ?? "null";
             },
-            JObject.Parse(@"{""type"":""object"",""properties"":{""id"":{""type"":""integer"",""description"":""The unique identifier""},""request"":{""type"":""object"",""properties"":{""name"":{""type"":""string""},""firstName"":{""type"":""string""},""lastName"":{""type"":""string""},""email"":{""type"":""string""},""phone"":{""type"":""string""},""vatNumber"":{""type"":""string""},""notes"":{""type"":""string""}},""description"":""The request data""}},""required"":[""id"",""request""]}"));
+            JObject.Parse(@"{""type"":""object"",""properties"":{""id"":{""type"":""integer"",""description"":""The unique identifier""},""request"":{""type"":""object"",""properties"":{""name"":{""type"":""string""},""firstName"":{""type"":""string""},""lastName"":{""type"":""string""},""email"":{""type"":""string""},""phone"":{""type"":""string""},""vatNumber"":{""type"":""string""},""notes"":{""type"":""string""},""address"":{""type"":""string""},""postalCode"":{""type"":""string""},""city"":{""type"":""string""},""countryId"":{""type"":""integer""}},""description"":""The request data""}},""required"":[""id"",""request""]}"));
 
         // ----------------------------------------------------------------------
         // Dashboards Tools (Auto-Generated)
