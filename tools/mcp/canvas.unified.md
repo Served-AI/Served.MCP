@@ -31,8 +31,15 @@ Returns `canvases` (id, url, name, workspace, boxes, lines, updated) and `worksp
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | canvas_id | string | Yes | The board's id or URL |
+| overview | bool | No | true: frames with their box counts, boxes by kind and color, and the notes with text (100 at most) instead of the boxes |
+| kind, color, frame, query, with_text | | No | Filters that combine: a kind; a color or `none`; a frame's id or label; words in the text; only boxes with text |
+| changed_since | string | No | An earlier answer's `read_at`: what was added, changed or connected since (removed boxes are not shown) |
+| limit, cursor | | No | 200 boxes by default, 500 at most; `next_cursor` from the answer before |
 
-Returns every box (id, kind, text, x, y, width, height, color) and line (id, from, to, label).
+Returns the boxes (id, kind, text, x, y, width, height, color, the innermost frame it lies in) and lines (id, from, to, label), a page at a
+time: `has_more`, `next_cursor`, `boxes_on_board`, `read_at`. With a filter there are no `lines`: each box has `connected` instead.
+
+Boards are also found by `search` (type `canvas`, id `canvas://23`: by name, and by what the boxes say), and `fetch` of that id gives the overview.
 
 ## create_canvas
 
