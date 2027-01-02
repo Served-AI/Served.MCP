@@ -16,6 +16,9 @@ the descriptions an agent reads are `Served/Services/Core/Documents/CanvasGuides
 
 Everyone with the board open sees every change as it is made (CanvasHub, `CanvasChanged`).
 
+The person's own rights hold, as on the board's page: `canvas.view` to list, read and find, `canvas.create` to create, `canvas.edit` to draw, and
+`canvas.delete` too when `remove` is given. Without it the answer is `restricted_resource`.
+
 ---
 
 ## list_canvases (read-only)
